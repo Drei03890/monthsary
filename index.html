@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Monthsarry 💕</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to top right, #fffde7, #ffe082);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1, p {
+      text-align: center;
+      color: #5d4037;
+    }
+
+    input {
+      padding: 10px;
+      border: 2px solid #ffb300;
+      border-radius: 10px;
+      text-align: center;
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #ffca28;
+      color: #5d4037;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffc107;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #reaction {
+      width: 250px;
+      margin-top: 20px;
+    }
+
+    video {
+      margin-top: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    /* 🌻 Sunflower animation */
+    .sunflower {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background-image: url('https://png.pngtree.com/png-vector/20230412/ourmid/pngtree-sunflower-png-image_6690385.png');
+      background-size: cover;
+      animation: float 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💛 Happy Monthsarry! 💛</h1>
+  <p>Before we start... answer these 💭</p>
+
+  <div id="question1">
+    <p>How many months have we been together? 🥰</p>
+    <input type="number" id="monthsInput" placeholder="Enter number of months">
+    <button onclick="checkMonths()">Submit</button>
+  </div>
+
+  <div id="question2" class="hidden">
+    <p>When did you say YES to me? 💌</p>
+    <input type="date" id="dateInput">
+    <button onclick="checkDate()">Submit</button>
+  </div>
+
+  <img id="reaction" class="hidden" alt="reaction">
+  <video id="video" class="hidden" width="320" controls>
+    <source src="lv_0_20250205053237.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <script>
+    // --- Set your real data here ---
+    const correctMonths = 19; // 💕 number of months
+    const correctYesDate = '2024-04-02'; // 💌 YYYY-MM-DD format
+    // -------------------------------
+
+    // 🩷 Bubu & Dudu GIFs
+    const happyGif = "https://tenor.com/view/dudu-flower-gif-511329709015824525.gif"; // kissing + hugging
+    const sadGif = "https://media1.tenor.com/m/BOLqQTbf9QgAAAAC/dudu-sad.gif";
+
+    const question1 = document.getElementById('question1');
+    const question2 = document.getElementById('question2');
+    const reaction = document.getElementById('reaction');
+    const video = document.getElementById('video');
+
+    function checkMonths() {
+      const months = parseInt(document.getElementById('monthsInput').value);
+      if (months === correctMonths) {
+        question1.classList.add('hidden');
+        question2.classList.remove('hidden');
+      } else {
+        showSad();
+      }
+    }
+
+    function checkDate() {
+      const date = document.getElementById('dateInput').value;
+      if (date === correctYesDate) {
+        question2.classList.add('hidden');
+        showHappy();
+      } else {
+        showSad();
+      }
+    }
+
+    function showSad() {
+      reaction.src = sadGif;
+      reaction.classList.remove('hidden');
+      alert('Aww 😢 try again my love!');
+    }
+
+    function showHappy() {
+      reaction.src = happyGif;
+      reaction.classList.remove('hidden');
+      alert('💛 Happy 19th Monthsary, my love! 💛');
+      setTimeout(() => {
+        video.classList.remove('hidden');
+      }, 2000);
+    }
+
+    // 🌻 Create sunflower animation
+    function createSunflowers() {
+      for (let i = 0; i < 15; i++) {
+        const flower = document.createElement('div');
+        flower.classList.add('sunflower');
+        flower.style.left = Math.random() * 100 + 'vw';
+        flower.style.animationDuration = (6 + Math.random() * 6) + 's';
+        document.body.appendChild(flower);
+      }
+    }
+    createSunflowers();
+  </script>
+
+</body>
+</html>
